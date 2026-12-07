@@ -38,7 +38,7 @@ function hex(h) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-export function pintarDispositivos(canvas, dev, lib, w, h) {
+export function pintarDispositivos(canvas, dev, lib, w, h, alfa = 200) {
   dimensionar(canvas, w, h);
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, h);
@@ -48,7 +48,7 @@ export function pintarDispositivos(canvas, dev, lib, w, h) {
     if (!k || !cores[k - 1]) continue;
     const o = i * 4;
     const [r, g, b] = cores[k - 1];
-    img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = 200;
+    img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = alfa;
   }
   ctx.putImageData(img, 0, 0);
 }
