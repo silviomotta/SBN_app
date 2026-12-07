@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma Horizonte — app</title>
+<link rel="icon" href="img/horizonte.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./" title="Página inicial"><img src="img/horizonte.svg" alt="" width="22" height="22"> Plataforma Horizonte <small>protótipo</small></a>
+  <input id="nome-projeto" type="text" value="Projeto sem título" aria-label="Nome do projeto">
+  <div class="acoes">
+    <button id="btn-salvar" type="button">Salvar projeto</button>
+    <label class="btn">Abrir projeto<input id="arq-projeto" type="file" accept=".json,application/json" hidden></label>
+  </div>
+</header>
+
+<nav id="etapas" aria-label="Etapas">
+  <button data-etapa="1" class="ativa">1 Área de estudo</button>
+  <button data-etapa="2">2 Diagnóstico</button>
+  <button data-etapa="3">3 Síntese</button>
+  <button data-etapa="4">4 Biblioteca</button>
+  <button data-etapa="5">5 Proposição</button>
+  <button data-etapa="6">6 Simulação</button>
+</nav>
+
+<div class="area">
+<aside class="lateral">
+
+  <div class="painel" data-etapa="1">
+    <h2>Área de estudo</h2>
+    <p class="ajuda">Navegue no mapa (arraste e use a roda do mouse), escolha o mapa base e enquadre o local. Depois fixe a área de estudo com a vista atual.</p>
+    <label class="campo">Buscar local
+      <span class="busca"><input id="busca" type="text" placeholder="endereço, bairro ou cidade"><button id="btn-busca" type="button">Ir</button></span>
+    </label>
+    <label class="campo">Resolução da grade (células no maior lado)
+      <select id="res-grade"><option>200</option><option>300</option><option selected>400</option><option>600</option></select>
+    </label>
+    <button id="btn-definir" type="button" class="primario">Definir área com a vista atual</button>
+    <p id="info-mapa" class="info"></p>
+    <p class="ajuda pequeno">A área vira uma grade de células quadradas sobre o mapa. O diagnóstico e as intervenções ficam guardados nessas células; redefinir a área apaga os desenhos.</p>
+  </div>
+
+  <div class="painel" data-etapa="2" hidden>
+    <h2>Diagnóstico</h2>
+    <p class="ajuda">Escolha uma subcategoria, defina a nota do problema e desenhe no mapa. Cada pixel guarda uma nota negativa por subcategoria.</p>
+    <div id="lista-subs" class="lista"></div>
+    <label class="campo">Nota do problema: <b id="nota-valor">−3</b>
+      <input id="nota" type="range" min="1" max="5" step="1" value="3">
+      <span class="escala-nota"><span>leve</span><span>grave</span></span>
+    </label>
+    <div class="ferr">
+      <label><input type="radio" name="ferr-diag" value="mover"> Mover mapa</label>
+      <label><input type="radio" name="ferr-diag" value="pincel" checked> Pincel</label>
+      <label><input type="radio" name="ferr-diag" value="poligono"> Polígono</label>
+      <label><input type="checkbox" class="apagar"> Apagar</label>
+    </div>
+    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
+    <div class="linha">
+      <button type="button" class="desfazer">Desfazer</button>
+      <button type="button" class="fechar">Fechar polígono</button>
+      <button type="button" id="btn-limpar-camada">Limpar camada</button>
+    </div>
+    <p class="ajuda pequeno">Segure <kbd>Espaço</kbd> para mover o mapa sem trocar de ferramenta. Polígono: clique nos vértices; duplo clique, Enter ou "Fechar polígono" preenche; Esc cancela. O olho liga ou desliga cada camada no mapa.</p>
+    <details>
+      <summary>Categorias e subcategorias (JSON)</summary>
+      <div class="linha">
+        <button type="button" id="btn-tax-exportar">Exportar</button>
+        <label class="btn">Importar<input id="arq-tax" type="file" accept=".json" hidden></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="painel" data-etapa="3" hidden>
+    <h2>Síntese multicritério</h2>
+    <p class="ajuda">Índice de problemas por pixel: soma ponderada das notas do diagnóstico, de 0 a 1 (1 = pior pixel do mapa atual).</p>
+    <label class="campo">Mapa
+      <select id="sel-mapa"></select>
+    </label>
+    <h3>Pesos</h3>
+    <div id="pesos"></div>
+    <h3>Resumo</h3>
+    <div id="resumo-analise" class="info"></div>
+    <button type="button" id="btn-png-analise">Exportar PNG georreferenciado</button>
+  </div>
+
+  <div class="painel" data-etapa="4" hidden>
+    <h2>Biblioteca de dispositivos</h2>
+    <p class="ajuda">Fichamento dos dispositivos de SBN. Cada nota (0 a 5) é a contribuição do dispositivo para reduzir o problema de cada subcategoria.</p>
+    <div class="linha">
+      <button type="button" id="btn-add-disp">Adicionar</button>
+      <button type="button" id="btn-lib-exportar">Exportar JSON</button>
+      <label class="btn">Importar JSON<input id="arq-lib" type="file" accept=".json" hidden></label>
+      <button type="button" id="btn-lib-padrao">Restaurar padrão</button>
+    </div>
+    <p id="aviso-lib" class="aviso"></p>
+  </div>
+
+  <div class="painel" data-etapa="5" hidden>
+    <h2>Proposição</h2>
+    <p class="ajuda">Escolha um dispositivo e desenhe onde ele será aplicado. Um dispositivo por pixel; o último desenhado prevalece.</p>
+    <div id="lista-disp" class="lista"></div>
+    <div class="ferr">
+      <label><input type="radio" name="ferr-prop" value="mover"> Mover mapa</label>
+      <label><input type="radio" name="ferr-prop" value="pincel" checked> Pincel</label>
+      <label><input type="radio" name="ferr-prop" value="poligono"> Polígono</label>
+      <label><input type="checkbox" class="apagar"> Apagar</label>
+    </div>
+    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
+    <div class="linha">
+      <button type="button" class="desfazer">Desfazer</button>
+      <button type="button" class="fechar">Fechar polígono</button>
+      <button type="button" id="btn-limpar-dev">Limpar tudo</button>
+    </div>
+    <label class="campo">Mapa síntese de fundo
+      <select id="fundo-prop">
+        <option value="antes" selected>Síntese do diagnóstico (antes)</option>
+        <option value="depois">Síntese com os dispositivos (depois)</option>
+        <option value="nenhum">Sem fundo</option>
+      </select>
+    </label>
+    <label class="campo">Opacidade da síntese: <b id="opac-sint-valor">100%</b>
+      <input id="opac-sint" type="range" min="0" max="100" value="100">
+    </label>
+    <p class="ajuda pequeno">Escolha onde aplicar os dispositivos olhando as áreas mais escuras da síntese. Os dispositivos aparecem semitransparentes sobre ela.</p>
+    <h3>Áreas aplicadas</h3>
+    <div id="areas-disp" class="info"></div>
+  </div>
+
+  <div class="painel" data-etapa="6" hidden>
+    <h2>Simulação</h2>
+    <p class="ajuda">Mesma análise após aplicar os dispositivos: <code>nota nova = mín(0, nota do diagnóstico + contribuição)</code>. Os mapas usam o pior pixel do cenário "antes" como referência de cor.</p>
+    <div id="resumo-sim" class="info"></div>
+    <div class="linha">
+      <button type="button" id="btn-csv">Exportar CSV</button>
+      <button type="button" id="btn-png-sim">Exportar PNG georreferenciado</button>
+    </div>
+  </div>
+
+</aside>
+
+<section class="vista">
+  <div id="vazio" class="vazio" hidden>Defina a área de estudo na etapa 1 para continuar.</div>
+
+  <div id="vista-mapa">
+    <div class="barra-mapa">
+      <label>Mapa base <select id="sel-base"></select></label>
+      <label>Opacidade <input id="opac" type="range" min="20" max="100" value="85"></label>
+      <button type="button" id="btn-enquadrar">Enquadrar área</button>
+      <span id="seg-sim" class="seg" hidden>
+        <button type="button" data-modo="antes" class="ativa">Antes</button>
+        <button type="button" data-modo="depois">Depois</button>
+        <button type="button" data-modo="reducao">Redução</button>
+      </span>
+    </div>
+    <div id="mapa" role="application" aria-label="Mapa"></div>
+    <div id="legenda" class="legenda"></div>
+  </div>
+
+  <div id="vista-biblioteca" hidden>
+    <div class="tabela-wrap"><table id="tab-lib"></table></div>
+  </div>
+</section>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

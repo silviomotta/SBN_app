@@ -7,7 +7,7 @@ require('fs').mkdirSync(process.env.OUT || 'tests/out', { recursive: true });
   p.on('pageerror', e => erros.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/tile|ERR_|Failed to load resource/i.test(m.text())) erros.push('console: ' + m.text()); });
   p.on('dialog', d => d.accept());
-  await p.goto(process.env.URL || 'http://localhost:8080/index.html');
+  await p.goto(process.env.URL || 'http://localhost:8080/app.html');
   await p.waitForSelector('#mapa .leaflet-container, #mapa.leaflet-container');
   await p.click('#btn-definir');
   await p.waitForFunction(() => window.__sbn.state.w > 0);

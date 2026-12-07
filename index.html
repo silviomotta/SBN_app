@@ -3,169 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnóstico e proposição de SBN (protótipo)</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css">
+<title>Plataforma Horizonte — diagnóstico e proposição de soluções baseadas na natureza</title>
+<meta name="description" content="Desenhe o diagnóstico sobre o mapa, veja a síntese dos problemas e projete soluções baseadas na natureza onde mais importam. Protótipo de pesquisa em software livre.">
+<link rel="icon" href="img/horizonte.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<header class="topo">
-  <div class="marca">Diagnóstico e proposição de SBN <small>protótipo</small></div>
-  <input id="nome-projeto" type="text" value="Projeto sem título" aria-label="Nome do projeto">
-  <div class="acoes">
-    <button id="btn-salvar" type="button">Salvar projeto</button>
-    <label class="btn">Abrir projeto<input id="arq-projeto" type="file" accept=".json,application/json" hidden></label>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo"><img src="img/horizonte.svg" alt="" width="30" height="30"><span>Horizonte</span></a>
+    <nav aria-label="Seções">
+      <a href="#etapas">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#sintese">Síntese</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <a class="btn btn-sm" href="app.html">Abrir plataforma</a>
   </div>
 </header>
 
-<nav id="etapas" aria-label="Etapas">
-  <button data-etapa="1" class="ativa">1 Área de estudo</button>
-  <button data-etapa="2">2 Diagnóstico</button>
-  <button data-etapa="3">3 Síntese</button>
-  <button data-etapa="4">4 Biblioteca</button>
-  <button data-etapa="5">5 Proposição</button>
-  <button data-etapa="6">6 Simulação</button>
-</nav>
-
-<div class="area">
-<aside class="lateral">
-
-  <div class="painel" data-etapa="1">
-    <h2>Área de estudo</h2>
-    <p class="ajuda">Navegue no mapa (arraste e use a roda do mouse), escolha o mapa base e enquadre o local. Depois fixe a área de estudo com a vista atual.</p>
-    <label class="campo">Buscar local
-      <span class="busca"><input id="busca" type="text" placeholder="endereço, bairro ou cidade"><button id="btn-busca" type="button">Ir</button></span>
-    </label>
-    <label class="campo">Resolução da grade (células no maior lado)
-      <select id="res-grade"><option>200</option><option>300</option><option selected>400</option><option>600</option></select>
-    </label>
-    <button id="btn-definir" type="button" class="primario">Definir área com a vista atual</button>
-    <p id="info-mapa" class="info"></p>
-    <p class="ajuda pequeno">A área vira uma grade de células quadradas sobre o mapa. O diagnóstico e as intervenções ficam guardados nessas células; redefinir a área apaga os desenhos.</p>
-  </div>
-
-  <div class="painel" data-etapa="2" hidden>
-    <h2>Diagnóstico</h2>
-    <p class="ajuda">Escolha uma subcategoria, defina a nota do problema e desenhe no mapa. Cada pixel guarda uma nota negativa por subcategoria.</p>
-    <div id="lista-subs" class="lista"></div>
-    <label class="campo">Nota do problema: <b id="nota-valor">−3</b>
-      <input id="nota" type="range" min="1" max="5" step="1" value="3">
-      <span class="escala-nota"><span>leve</span><span>grave</span></span>
-    </label>
-    <div class="ferr">
-      <label><input type="radio" name="ferr-diag" value="mover"> Mover mapa</label>
-      <label><input type="radio" name="ferr-diag" value="pincel" checked> Pincel</label>
-      <label><input type="radio" name="ferr-diag" value="poligono"> Polígono</label>
-      <label><input type="checkbox" class="apagar"> Apagar</label>
-    </div>
-    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
-    <div class="linha">
-      <button type="button" class="desfazer">Desfazer</button>
-      <button type="button" class="fechar">Fechar polígono</button>
-      <button type="button" id="btn-limpar-camada">Limpar camada</button>
-    </div>
-    <p class="ajuda pequeno">Segure <kbd>Espaço</kbd> para mover o mapa sem trocar de ferramenta. Polígono: clique nos vértices; duplo clique, Enter ou "Fechar polígono" preenche; Esc cancela. O olho liga ou desliga cada camada no mapa.</p>
-    <details>
-      <summary>Categorias e subcategorias (JSON)</summary>
-      <div class="linha">
-        <button type="button" id="btn-tax-exportar">Exportar</button>
-        <label class="btn">Importar<input id="arq-tax" type="file" accept=".json" hidden></label>
+<main id="topo">
+  <section class="hero">
+    <div class="halo h1" aria-hidden="true"></div><div class="halo h2" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <span class="pill">Protótipo de pesquisa · software livre</span>
+        <h1>Enxergue o problema.<br><span class="grad">Projete com a natureza.</span></h1>
+        <p class="lead">A Plataforma Horizonte leva o diagnóstico da paisagem urbana para o mapa: você desenha os problemas de água, verde e uso, vê a síntese e escolhe onde aplicar soluções baseadas na natureza.</p>
+        <div class="ctas">
+          <a class="btn" href="app.html">Abrir a plataforma <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#etapas">Ver como funciona</a>
+        </div>
+        <ul class="selos">
+          <li>Roda no navegador</li><li>Sem cadastro</li><li>Exporta para o QGIS</li>
+        </ul>
       </div>
-    </details>
-  </div>
-
-  <div class="painel" data-etapa="3" hidden>
-    <h2>Síntese multicritério</h2>
-    <p class="ajuda">Índice de problemas por pixel: soma ponderada das notas do diagnóstico, de 0 a 1 (1 = pior pixel do mapa atual).</p>
-    <label class="campo">Mapa
-      <select id="sel-mapa"></select>
-    </label>
-    <h3>Pesos</h3>
-    <div id="pesos"></div>
-    <h3>Resumo</h3>
-    <div id="resumo-analise" class="info"></div>
-    <button type="button" id="btn-png-analise">Exportar PNG georreferenciado</button>
-  </div>
-
-  <div class="painel" data-etapa="4" hidden>
-    <h2>Biblioteca de dispositivos</h2>
-    <p class="ajuda">Fichamento dos dispositivos de SBN. Cada nota (0 a 5) é a contribuição do dispositivo para reduzir o problema de cada subcategoria.</p>
-    <div class="linha">
-      <button type="button" id="btn-add-disp">Adicionar</button>
-      <button type="button" id="btn-lib-exportar">Exportar JSON</button>
-      <label class="btn">Importar JSON<input id="arq-lib" type="file" accept=".json" hidden></label>
-      <button type="button" id="btn-lib-padrao">Restaurar padrão</button>
+      <div class="hero-vis">
+        <div class="janela" role="img" aria-label="Ilustração de um mapa com camadas de diagnóstico, síntese em vermelho e dispositivos aplicados">
+          <div class="janela-barra"><i></i><i></i><i></i><span>Horizonte · síntese dos problemas</span></div>
+          <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" class="mapa">
+            <defs>
+              <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7c2"/><stop offset="1" stop-color="#f4f1e6"/></linearGradient>
+              <radialGradient id="r1"><stop offset="0" stop-color="#8b1a3a" stop-opacity=".95"/><stop offset="1" stop-color="#e5533d" stop-opacity="0"/></radialGradient>
+              <radialGradient id="r2"><stop offset="0" stop-color="#c8283a" stop-opacity=".85"/><stop offset="1" stop-color="#f6a255" stop-opacity="0"/></radialGradient>
+              <pattern id="grade" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1d2521" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="560" height="420" fill="url(#ceu)"/>
+            <g fill="none" stroke="#1f6f54" stroke-opacity=".28" stroke-width="1.2">
+              <path d="M-10 90C90 60 150 120 240 96S420 40 570 80"/><path d="M-10 130C100 100 160 160 250 136S430 84 570 120"/>
+              <path d="M-10 170C110 140 170 200 260 176S440 128 570 160"/><path d="M-10 210C120 180 180 240 270 216S450 170 570 200"/>
+              <path d="M-10 250C130 220 190 280 280 256S460 212 570 240"/><path d="M-10 290C140 260 200 320 290 296S470 254 570 280"/>
+              <path d="M-10 330C150 300 210 360 300 336S480 296 570 320"/><path d="M-10 370C160 340 220 400 310 376S490 338 570 360"/>
+            </g>
+            <path d="M-10 300C90 270 160 300 230 250S330 160 410 150 520 120 580 60" fill="none" stroke="#3a86d1" stroke-width="16" stroke-opacity=".55" stroke-linecap="round"/>
+            <path d="M-10 300C90 270 160 300 230 250S330 160 410 150 520 120 580 60" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7" stroke-linecap="round"/>
+            <ellipse cx="260" cy="240" rx="120" ry="64" fill="url(#r1)"/>
+            <ellipse cx="410" cy="170" rx="90" ry="50" fill="url(#r2)"/>
+            <ellipse cx="120" cy="290" rx="70" ry="40" fill="url(#r2)" opacity=".8"/>
+            <rect width="560" height="420" fill="url(#grade)"/>
+            <g class="disp">
+              <rect x="216" y="214" width="34" height="22" rx="6" fill="#7570b3" fill-opacity=".85"/>
+              <rect x="256" y="238" width="44" height="18" rx="6" fill="#1b7a3d" fill-opacity=".85"/>
+              <rect x="376" y="150" width="40" height="22" rx="6" fill="#00a6a0" fill-opacity=".85"/>
+              <rect x="96" y="276" width="34" height="18" rx="6" fill="#4daf4a" fill-opacity=".85"/>
+            </g>
+          </svg>
+          <div class="legenda-mini"><span>sem problema</span><i></i><span>pior pixel</span></div>
+        </div>
+        <div class="flutua f1"><b>Diagnóstico</b><small>água · verde · uso</small></div>
+        <div class="flutua f2"><b>Síntese</b><small>escala de vermelhos</small></div>
+      </div>
     </div>
-    <p id="aviso-lib" class="aviso"></p>
-  </div>
+  </section>
 
-  <div class="painel" data-etapa="5" hidden>
-    <h2>Proposição</h2>
-    <p class="ajuda">Escolha um dispositivo e desenhe onde ele será aplicado. Um dispositivo por pixel; o último desenhado prevalece.</p>
-    <div id="lista-disp" class="lista"></div>
-    <div class="ferr">
-      <label><input type="radio" name="ferr-prop" value="mover"> Mover mapa</label>
-      <label><input type="radio" name="ferr-prop" value="pincel" checked> Pincel</label>
-      <label><input type="radio" name="ferr-prop" value="poligono"> Polígono</label>
-      <label><input type="checkbox" class="apagar"> Apagar</label>
+  <section class="faixa">
+    <div class="wrap">
+      <p>Pensada para planos de bacia, projetos de infraestrutura verde e estudos de drenagem sustentável.</p>
     </div>
-    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
-    <div class="linha">
-      <button type="button" class="desfazer">Desfazer</button>
-      <button type="button" class="fechar">Fechar polígono</button>
-      <button type="button" id="btn-limpar-dev">Limpar tudo</button>
+  </section>
+
+  <section id="etapas" class="sec">
+    <div class="wrap">
+      <div class="cab"><span class="kicker">Como funciona</span><h2>Do diagnóstico à simulação, em seis etapas</h2>
+      <p>Um fluxo contínuo sobre o mesmo mapa: cada etapa alimenta a seguinte.</p></div>
+      <ol class="passos">
+        <li><span class="n">1</span><h3>Área de estudo</h3><p>Navegue no mapa, escolha o mapa base e fixe o recorte. A área vira uma grade de células.</p></li>
+        <li><span class="n">2</span><h3>Diagnóstico</h3><p>Desenhe os problemas por subcategoria, cada uma com sua cor, e atribua a nota de gravidade.</p></li>
+        <li><span class="n">3</span><h3>Síntese</h3><p>A análise multicritério combina as camadas e mostra, em vermelho, onde o problema é mais grave.</p></li>
+        <li><span class="n">4</span><h3>Biblioteca</h3><p>Fichas de dispositivos de SBN com a contribuição de cada um para cada subcategoria.</p></li>
+        <li><span class="n">5</span><h3>Proposição</h3><p>Aplique os dispositivos no mapa, olhando a síntese para decidir onde intervir.</p></li>
+        <li><span class="n">6</span><h3>Simulação</h3><p>Compare antes e depois, veja a redução e exporte os mapas e a tabela.</p></li>
+      </ol>
     </div>
-    <label class="campo">Mapa síntese de fundo
-      <select id="fundo-prop">
-        <option value="antes" selected>Síntese do diagnóstico (antes)</option>
-        <option value="depois">Síntese com os dispositivos (depois)</option>
-        <option value="nenhum">Sem fundo</option>
-      </select>
-    </label>
-    <label class="campo">Opacidade da síntese: <b id="opac-sint-valor">100%</b>
-      <input id="opac-sint" type="range" min="0" max="100" value="100">
-    </label>
-    <p class="ajuda pequeno">Escolha onde aplicar os dispositivos olhando as áreas mais escuras da síntese. Os dispositivos aparecem semitransparentes sobre ela.</p>
-    <h3>Áreas aplicadas</h3>
-    <div id="areas-disp" class="info"></div>
-  </div>
+  </section>
 
-  <div class="painel" data-etapa="6" hidden>
-    <h2>Simulação</h2>
-    <p class="ajuda">Mesma análise após aplicar os dispositivos: <code>nota nova = mín(0, nota do diagnóstico + contribuição)</code>. Os mapas usam o pior pixel do cenário "antes" como referência de cor.</p>
-    <div id="resumo-sim" class="info"></div>
-    <div class="linha">
-      <button type="button" id="btn-csv">Exportar CSV</button>
-      <button type="button" id="btn-png-sim">Exportar PNG georreferenciado</button>
+  <section id="recursos" class="sec sec-alt">
+    <div class="wrap">
+      <div class="cab"><span class="kicker">Recursos</span><h2>Feita para quem projeta a paisagem</h2></div>
+      <div class="cards">
+        <article><div class="ic" style="--c:#3a86d1">🗺</div><h3>Mapa de verdade</h3><p>Pan e zoom sobre OpenStreetMap, satélite, terreno ou preto e branco. Busca de endereço incluída.</p></article>
+        <article><div class="ic" style="--c:#1b7a3d">✎</div><h3>Desenho por camadas</h3><p>Pincel e polígono, com cor própria para cada subcategoria e controle de visibilidade.</p></article>
+        <article><div class="ic" style="--c:#c8283a">◎</div><h3>Síntese multicritério</h3><p>Pesos ajustáveis por categoria e subcategoria, com resumo em hectares.</p></article>
+        <article><div class="ic" style="--c:#7570b3">❖</div><h3>Biblioteca de SBN</h3><p>Edite, importe e exporte fichas de dispositivos. Os valores são seus.</p></article>
+        <article><div class="ic" style="--c:#e08a1e">◐</div><h3>Controle de opacidade</h3><p>Esconda a síntese quando quiser ver só a proposta, ou compare com o cenário depois.</p></article>
+        <article><div class="ic" style="--c:#00897b">⇩</div><h3>Saída para o QGIS</h3><p>PNG com arquivo de georreferência (.pgw) e tabela em CSV para continuar o trabalho em SIG.</p></article>
+      </div>
     </div>
-  </div>
+  </section>
 
-</aside>
-
-<section class="vista">
-  <div id="vazio" class="vazio" hidden>Defina a área de estudo na etapa 1 para continuar.</div>
-
-  <div id="vista-mapa">
-    <div class="barra-mapa">
-      <label>Mapa base <select id="sel-base"></select></label>
-      <label>Opacidade <input id="opac" type="range" min="20" max="100" value="85"></label>
-      <button type="button" id="btn-enquadrar">Enquadrar área</button>
-      <span id="seg-sim" class="seg" hidden>
-        <button type="button" data-modo="antes" class="ativa">Antes</button>
-        <button type="button" data-modo="depois">Depois</button>
-        <button type="button" data-modo="reducao">Redução</button>
-      </span>
+  <section id="sintese" class="sec">
+    <div class="wrap duo">
+      <div class="duo-txt">
+        <span class="kicker">Síntese</span>
+        <h2>Onde intervir? O mapa mostra.</h2>
+        <p>A escala de vermelhos é reservada à síntese. Todo o restante usa as cores das categorias, para que o vermelho signifique sempre uma coisa: problema acumulado.</p>
+        <p>Na proposição, a síntese fica ao fundo, com opacidade ajustável. Depois de aplicar os dispositivos, o cenário “depois” mostra o que mudou.</p>
+        <a class="btn" href="app.html">Experimentar</a>
+      </div>
+      <div class="antes-depois">
+        <figure><svg viewBox="0 0 240 180" role="img" aria-label="Síntese antes"><rect width="240" height="180" rx="14" fill="#f4f1e6"/><ellipse cx="110" cy="96" rx="80" ry="46" fill="#8b1a3a" opacity=".85"/><ellipse cx="180" cy="60" rx="40" ry="26" fill="#c8283a" opacity=".7"/><ellipse cx="54" cy="140" rx="34" ry="20" fill="#e5533d" opacity=".6"/></svg><figcaption>Antes</figcaption></figure>
+        <figure><svg viewBox="0 0 240 180" role="img" aria-label="Síntese depois"><rect width="240" height="180" rx="14" fill="#f4f1e6"/><ellipse cx="110" cy="96" rx="80" ry="46" fill="#e5533d" opacity=".4"/><ellipse cx="180" cy="60" rx="40" ry="26" fill="#f6a255" opacity=".45"/><ellipse cx="54" cy="140" rx="34" ry="20" fill="#f6c453" opacity=".5"/><rect x="82" y="84" width="46" height="20" rx="6" fill="#1b7a3d" opacity=".85"/><rect x="164" y="52" width="34" height="16" rx="6" fill="#00a6a0" opacity=".85"/></svg><figcaption>Depois</figcaption></figure>
+        <p class="nota">Ilustração esquemática.</p>
+      </div>
     </div>
-    <div id="mapa" role="application" aria-label="Mapa"></div>
-    <div id="legenda" class="legenda"></div>
-  </div>
+  </section>
 
-  <div id="vista-biblioteca" hidden>
-    <div class="tabela-wrap"><table id="tab-lib"></table></div>
-  </div>
-</section>
-</div>
+  <section id="faq" class="sec sec-alt">
+    <div class="wrap estreito">
+      <div class="cab"><span class="kicker">Perguntas</span><h2>O que vale saber</h2></div>
+      <details open><summary>Preciso instalar ou criar conta?</summary><p>Não. A plataforma roda no navegador. Você salva o projeto em um arquivo no seu computador e o reabre quando quiser.</p></details>
+      <details><summary>Meus desenhos vão para algum servidor?</summary><p>Não. Os desenhos e os resultados ficam no seu navegador. Somente os mapas base e a busca de endereço são carregados de serviços de terceiros.</p></details>
+      <details><summary>Os valores da biblioteca de SBN são definitivos?</summary><p>Não. Taxonomia, pesos e contribuições do exemplo são ilustrativos e editáveis. A calibração é parte do trabalho de pesquisa.</p></details>
+      <details><summary>É um modelo hidrológico?</summary><p>Não. É um protótipo exploratório de apoio à decisão, baseado em notas e análise multicritério. Não substitui estudos hidrológicos e hidráulicos.</p></details>
+      <details><summary>Posso usar os resultados no QGIS?</summary><p>Sim. Os mapas saem em PNG com arquivo .pgw (EPSG:3857), e a tabela de simulação sai em CSV.</p></details>
+    </div>
+  </section>
 
-<script src="vendor/leaflet/leaflet.js"></script>
-<script type="module" src="js/main.js"></script>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Comece pelo mapa do seu território</h2>
+      <p>Abra a plataforma, enquadre a área de estudo e faça o primeiro diagnóstico.</p>
+      <a class="btn btn-claro" href="app.html">Abrir a plataforma</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div class="logo"><img src="img/horizonte.svg" alt="" width="26" height="26"><span>Plataforma Horizonte</span></div>
+    <p>Protótipo de pesquisa em desenvolvimento por Silvio Romero Fonseca Motta. Software livre; mapas base © OpenStreetMap contributors, Esri e OpenTopoMap, conforme seus termos.</p>
+    <p class="mini">Os resultados são ilustrativos e não substituem estudo técnico.</p>
+  </div>
+</footer>
+<script>
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');o.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.passos li,.cards article,.duo>*,details').forEach(el=>{el.classList.add('rev');o.observe(el)});
+</script>
 </body>
 </html>
