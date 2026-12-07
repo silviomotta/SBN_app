@@ -82,7 +82,7 @@ tests/mca.test.js     testes (node --test)
 
 ## Versão com mapa base (v2)
 
-- O mapa raster foi substituído por um mapa interativo (Leaflet) com pan e zoom e mapas base selecionáveis: OpenStreetMap, OSM preto e branco, CARTO claro/escuro, Esri satélite e OpenTopoMap (terreno). Google Maps não é usado (exige chave de API, cobrança e termos próprios).
+- O mapa raster foi substituído por um mapa interativo (Leaflet) com pan e zoom e mapas base selecionáveis: OpenStreetMap, OSM preto e branco, Esri cinza claro/escuro, ruas e topográfico, Esri satélite e OpenTopoMap (terreno). Google Maps não é usado (exige chave de API, cobrança e termos próprios).
 - Etapa 1: busque o local, enquadre a vista e clique em "Definir área com a vista atual". A grade é criada em Web Mercator; o tamanho da célula em metros aparece na tela.
 - Etapa 2: cada subcategoria tem cor própria; todas as camadas aparecem juntas, com olho para ligar/desligar. Espaço = mover o mapa sem trocar de ferramenta.
 - Etapa 3 "Síntese": única etapa (com a Simulação) em escala de vermelhos.

@@ -103,8 +103,8 @@ function renderMapa() {
     limpar(dados);
     const a = analise(), fundo = $('#fundo-prop').value;
     if (a && fundo !== 'nenhum') {
-      pintarMapa(dados, (fundo === 'depois' ? a.depois : a.antes).indice, a.ref.geral, state.w, state.h, 1);
-      legenda(lg, '0 · sem problema', '1 · pior pixel (antes)');
+      pintarMapa(dados, (fundo === 'depois' ? a.depois : a.antes).indice, a.ref.geral, state.w, state.h, +$('#opac-sint').value / 100);
+      if (+$('#opac-sint').value > 0) legenda(lg, '0 · sem problema', '1 · pior pixel (antes)');
     }
     const aux = document.createElement('canvas');
     pintarDispositivos(aux, state.dev, state.lib, state.w, state.h, 150);
@@ -337,6 +337,7 @@ $('#nota').addEventListener('input', e => { nota = +e.target.value; $('#nota-val
 $('#sel-mapa').addEventListener('change', renderMapa);
 $('#opac').addEventListener('input', () => mapa.opacidade(opac()));
 $('#fundo-prop').addEventListener('change', renderMapa);
+$('#opac-sint').addEventListener('input', e => { $('#opac-sint-valor').textContent = e.target.value + '%'; renderMapa(); });
 $$('#seg-sim button').forEach(b => b.addEventListener('click', () => {
   modoSim = b.dataset.modo;
   $$('#seg-sim button').forEach(x => x.classList.toggle('ativa', x === b));
