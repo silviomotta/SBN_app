@@ -67,7 +67,8 @@ Em Netlify e Vercel, cada push em `main` publica de novo e cada branch/PR ganha 
 ## Estrutura
 
 ```
-index.html            interface
+index.html          página inicial (landing)
+app.html            aplicação
 css/style.css
 js/main.js            interface e etapas
 js/mca.js             cálculo multicritério (puro, testado)
