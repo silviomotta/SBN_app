@@ -114,7 +114,14 @@
       <button type="button" class="fechar">Fechar polígono</button>
       <button type="button" id="btn-limpar-dev">Limpar tudo</button>
     </div>
-    <label class="chk"><input type="checkbox" id="chk-sintese-prop"> Mostrar mapa síntese de fundo</label>
+    <label class="campo">Mapa síntese de fundo
+      <select id="fundo-prop">
+        <option value="antes" selected>Síntese do diagnóstico (antes)</option>
+        <option value="depois">Síntese com os dispositivos (depois)</option>
+        <option value="nenhum">Sem fundo</option>
+      </select>
+    </label>
+    <p class="ajuda pequeno">Escolha onde aplicar os dispositivos olhando as áreas mais escuras da síntese. Os dispositivos aparecem semitransparentes sobre ela.</p>
     <h3>Áreas aplicadas</h3>
     <div id="areas-disp" class="info"></div>
   </div>

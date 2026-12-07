@@ -35,6 +35,8 @@ require('fs').mkdirSync(process.env.OUT || 'tests/out', { recursive: true });
   await p.click('input[value=pincel][name=ferr-prop]');
   [x, y] = at(.35, .5); await p.mouse.move(x, y); await p.mouse.down();
   [x, y] = at(.65, .52); await p.mouse.move(x, y, { steps: 8 }); await p.mouse.up();
+  const fundo = await p.inputValue('#fundo-prop'); if (fundo !== 'antes') erros.push('fundo padrão da proposição');
+  await p.screenshot({ path: (process.env.OUT || 'tests/out') + '/prop.png' });
   await p.click('[data-etapa="6"]');
   const red = await p.textContent('#resumo-sim');
   console.log('simulação:', red.replace(/\s+/g, ' ').slice(0, 200));

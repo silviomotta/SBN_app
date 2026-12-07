@@ -101,9 +101,13 @@ function renderMapa() {
     if (a) { const k = $('#sel-mapa').value || 'geral'; pintarMapa(dados, serie(a.antes, k), a.ref[k], state.w, state.h, 1); legenda(lg, '0 · sem problema', '1 · pior pixel'); }
   } else if (etapa === 5) {
     limpar(dados);
-    if ($('#chk-sintese-prop').checked) { const a = analise(); if (a) pintarMapa(dados, a.antes.indice, a.ref.geral, state.w, state.h, 0.55); }
+    const a = analise(), fundo = $('#fundo-prop').value;
+    if (a && fundo !== 'nenhum') {
+      pintarMapa(dados, (fundo === 'depois' ? a.depois : a.antes).indice, a.ref.geral, state.w, state.h, 1);
+      legenda(lg, '0 · sem problema', '1 · pior pixel (antes)');
+    }
     const aux = document.createElement('canvas');
-    pintarDispositivos(aux, state.dev, state.lib, state.w, state.h);
+    pintarDispositivos(aux, state.dev, state.lib, state.w, state.h, 150);
     dados.getContext('2d').drawImage(aux, 0, 0);
   } else if (etapa === 6) {
     renderSimulacaoMapa();
@@ -332,7 +336,7 @@ $$('#etapas button').forEach(b => b.addEventListener('click', () => irParaEtapa(
 $('#nota').addEventListener('input', e => { nota = +e.target.value; $('#nota-valor').textContent = '−' + nota; });
 $('#sel-mapa').addEventListener('change', renderMapa);
 $('#opac').addEventListener('input', () => mapa.opacidade(opac()));
-$('#chk-sintese-prop').addEventListener('change', renderMapa);
+$('#fundo-prop').addEventListener('change', renderMapa);
 $$('#seg-sim button').forEach(b => b.addEventListener('click', () => {
   modoSim = b.dataset.modo;
   $$('#seg-sim button').forEach(x => x.classList.toggle('ativa', x === b));
