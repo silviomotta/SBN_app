@@ -1,0 +1,25 @@
+{
+  "_aviso": "Valores ILUSTRATIVOS (0 a 5) para testar o fluxo. Substituir pelo fichamento dos dispositivos de SBN com referências. Cada nota é a contribuição do dispositivo para reduzir o problema da subcategoria.",
+  "dispositivos": [
+    { "id": "jardim_chuva", "nome": "Jardim de chuva", "cor": "#6a3d9a", "referencia": "",
+      "contrib": { "agua_alagamento": 3, "agua_impermeabilizacao": 4, "agua_erosao": 1, "agua_qualidade": 3, "verde_ilha_calor": 1, "verde_degradacao": 1, "verde_conectividade": 1, "verde_solo": 2 } },
+    { "id": "biovaleta", "nome": "Biovaleta", "cor": "#b15928", "referencia": "",
+      "contrib": { "agua_alagamento": 3, "agua_impermeabilizacao": 4, "agua_erosao": 3, "agua_qualidade": 4, "agua_canal": 1, "verde_ilha_calor": 1, "verde_conectividade": 2, "verde_solo": 1 } },
+    { "id": "pavimento_permeavel", "nome": "Pavimento permeável", "cor": "#737373", "referencia": "",
+      "contrib": { "agua_alagamento": 2, "agua_impermeabilizacao": 4, "agua_erosao": 1, "agua_qualidade": 2, "verde_ilha_calor": 1, "verde_solo": 2, "uso_acessibilidade": 1 } },
+    { "id": "telhado_verde", "nome": "Telhado verde", "cor": "#a6d854", "referencia": "",
+      "contrib": { "agua_alagamento": 1, "agua_impermeabilizacao": 2, "agua_qualidade": 1, "verde_ilha_calor": 3, "verde_degradacao": 1, "verde_conectividade": 1 } },
+    { "id": "bacia_detencao", "nome": "Parque alagável ou bacia de detenção", "cor": "#00a6a6", "referencia": "",
+      "contrib": { "agua_alagamento": 5, "agua_impermeabilizacao": 3, "agua_erosao": 2, "agua_qualidade": 3, "agua_canal": 2, "verde_conectividade": 2, "uso_permanencia": 3, "uso_subutilizado": 3 } },
+    { "id": "arborizacao", "nome": "Arborização urbana", "cor": "#1b7837", "referencia": "",
+      "contrib": { "agua_impermeabilizacao": 1, "verde_ilha_calor": 4, "verde_degradacao": 2, "verde_conectividade": 3, "verde_solo": 2, "uso_permanencia": 2 } },
+    { "id": "renaturalizacao", "nome": "Renaturalização de córrego e mata ciliar", "cor": "#0868ac", "referencia": "",
+      "contrib": { "agua_alagamento": 2, "agua_erosao": 4, "agua_qualidade": 4, "agua_canal": 5, "verde_degradacao": 4, "verde_conectividade": 4, "verde_solo": 2 } },
+    { "id": "bosque_urbano", "nome": "Bosque urbano (reflorestamento)", "cor": "#00441b", "referencia": "",
+      "contrib": { "agua_erosao": 3, "verde_ilha_calor": 4, "verde_degradacao": 5, "verde_conectividade": 5, "verde_solo": 4, "uso_subutilizado": 2 } },
+    { "id": "praca_sbn", "nome": "Praça com SBN", "cor": "#fdae61", "referencia": "",
+      "contrib": { "agua_impermeabilizacao": 2, "verde_ilha_calor": 2, "uso_conflito": 2, "uso_permanencia": 5, "uso_acessibilidade": 2, "uso_subutilizado": 3 } },
+    { "id": "wetland", "nome": "Wetland construída", "cor": "#3690c0", "referencia": "",
+      "contrib": { "agua_alagamento": 2, "agua_qualidade": 5, "agua_canal": 2, "verde_conectividade": 2 } }
+  ]
+}

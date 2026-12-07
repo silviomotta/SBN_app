@@ -1,0 +1,9 @@
+# Site estático: sem build. Publica a raiz do repositório.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"

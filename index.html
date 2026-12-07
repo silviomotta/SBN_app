@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico e proposição de SBN (protótipo)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">Diagnóstico e proposição de SBN <small>protótipo</small></div>
+  <input id="nome-projeto" type="text" value="Projeto sem título" aria-label="Nome do projeto">
+  <div class="acoes">
+    <button id="btn-salvar" type="button">Salvar projeto</button>
+    <label class="btn">Abrir projeto<input id="arq-projeto" type="file" accept=".json,application/json" hidden></label>
+  </div>
+</header>
+
+<nav id="etapas" aria-label="Etapas">
+  <button data-etapa="1" class="ativa">1 Mapa</button>
+  <button data-etapa="2">2 Diagnóstico</button>
+  <button data-etapa="3">3 Análise</button>
+  <button data-etapa="4">4 Biblioteca</button>
+  <button data-etapa="5">5 Proposição</button>
+  <button data-etapa="6">6 Simulação</button>
+</nav>
+
+<div class="area">
+<aside class="lateral">
+
+  <div class="painel" data-etapa="1">
+    <h2>Mapa do local</h2>
+    <p class="ajuda">Carregue uma imagem raster (PNG, JPG ou WebP) do local. A análise roda numa grade de células sobre essa imagem.</p>
+    <label class="campo">Imagem
+      <input id="arq-mapa" type="file" accept="image/png,image/jpeg,image/webp">
+    </label>
+    <label class="campo">Resolução da grade (maior lado, em células)
+      <select id="res-grade"><option>256</option><option selected>400</option><option>600</option></select>
+    </label>
+    <label class="campo">Escala: metros por pixel da imagem original
+      <input id="escala" type="number" min="0.01" step="0.01" value="1">
+    </label>
+    <button id="btn-exemplo" type="button">Usar mapa de exemplo</button>
+    <p id="info-mapa" class="info"></p>
+  </div>
+
+  <div class="painel" data-etapa="2" hidden>
+    <h2>Diagnóstico</h2>
+    <p class="ajuda">Escolha uma subcategoria, defina a nota do problema e desenhe no mapa. Cada pixel guarda uma nota negativa por subcategoria.</p>
+    <div id="lista-subs" class="lista"></div>
+    <label class="campo">Nota do problema: <b id="nota-valor">−3</b>
+      <input id="nota" type="range" min="1" max="5" step="1" value="3">
+      <span class="escala-nota"><span>leve</span><span>grave</span></span>
+    </label>
+    <label class="chk"><input type="checkbox" id="chk-todas"> Ver síntese de todas as camadas</label>
+    <div class="ferr">
+      <label><input type="radio" name="ferr-diag" value="pincel" checked> Pincel</label>
+      <label><input type="radio" name="ferr-diag" value="poligono"> Polígono</label>
+      <label><input type="checkbox" class="apagar"> Apagar</label>
+    </div>
+    <label class="campo">Tamanho do pincel <input class="raio" type="range" min="1" max="40" value="8"></label>
+    <div class="linha">
+      <button type="button" class="desfazer">Desfazer</button>
+      <button type="button" class="fechar">Fechar polígono</button>
+      <button type="button" id="btn-limpar-camada">Limpar camada</button>
+    </div>
+    <p class="ajuda pequeno">Polígono: clique para os vértices; duplo clique, Enter ou "Fechar polígono" preenche. Esc cancela.</p>
+    <details>
+      <summary>Categorias e subcategorias (JSON)</summary>
+      <div class="linha">
+        <button type="button" id="btn-tax-exportar">Exportar</button>
+        <label class="btn">Importar<input id="arq-tax" type="file" accept=".json" hidden></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="painel" data-etapa="3" hidden>
+    <h2>Análise multicritério</h2>
+    <p class="ajuda">Índice de problemas por pixel: soma ponderada das notas do diagnóstico, de 0 a 1 (1 = pior pixel do mapa atual).</p>
+    <label class="campo">Mapa
+      <select id="sel-mapa"></select>
+    </label>
+    <label class="campo">Opacidade <input id="opac" type="range" min="20" max="100" value="85"></label>
+    <h3>Pesos</h3>
+    <div id="pesos"></div>
+    <h3>Resumo</h3>
+    <div id="resumo-analise" class="info"></div>
+    <button type="button" id="btn-png-analise">Exportar PNG</button>
+  </div>
+
+  <div class="painel" data-etapa="4" hidden>
+    <h2>Biblioteca de dispositivos</h2>
+    <p class="ajuda">Fichamento dos dispositivos de SBN. Cada nota (0 a 5) é a contribuição do dispositivo para reduzir o problema de cada subcategoria.</p>
+    <div class="linha">
+      <button type="button" id="btn-add-disp">Adicionar</button>
+      <button type="button" id="btn-lib-exportar">Exportar JSON</button>
+      <label class="btn">Importar JSON<input id="arq-lib" type="file" accept=".json" hidden></label>
+      <button type="button" id="btn-lib-padrao">Restaurar padrão</button>
+    </div>
+    <p id="aviso-lib" class="aviso"></p>
+  </div>
+
+  <div class="painel" data-etapa="5" hidden>
+    <h2>Proposição</h2>
+    <p class="ajuda">Escolha um dispositivo e desenhe onde ele será aplicado. Um dispositivo por pixel; o último desenhado prevalece.</p>
+    <div id="lista-disp" class="lista"></div>
+    <div class="ferr">
+      <label><input type="radio" name="ferr-prop" value="pincel" checked> Pincel</label>
+      <label><input type="radio" name="ferr-prop" value="poligono"> Polígono</label>
+      <label><input type="checkbox" class="apagar"> Apagar</label>
+    </div>
+    <label class="campo">Tamanho do pincel <input class="raio" type="range" min="1" max="40" value="8"></label>
+    <div class="linha">
+      <button type="button" class="desfazer">Desfazer</button>
+      <button type="button" class="fechar">Fechar polígono</button>
+      <button type="button" id="btn-limpar-dev">Limpar tudo</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="chk-sintese-prop"> Mostrar mapa síntese de fundo</label>
+    <h3>Áreas aplicadas</h3>
+    <div id="areas-disp" class="info"></div>
+  </div>
+
+  <div class="painel" data-etapa="6" hidden>
+    <h2>Simulação</h2>
+    <p class="ajuda">Mesma análise após aplicar os dispositivos: <code>nota nova = mín(0, nota do diagnóstico + contribuição)</code>. As escalas de cor usam o pior pixel do cenário atual como referência.</p>
+    <div id="resumo-sim" class="info"></div>
+    <div class="linha">
+      <button type="button" id="btn-csv">Exportar CSV</button>
+      <button type="button" id="btn-png-sim">Exportar PNGs</button>
+    </div>
+  </div>
+
+</aside>
+
+<section class="vista">
+  <div id="vazio" class="vazio">Carregue um mapa ou use o mapa de exemplo (etapa 1).</div>
+
+  <div id="vista-mapa" hidden>
+    <div id="palco">
+      <canvas id="c-base"></canvas>
+      <canvas id="c-dados"></canvas>
+      <canvas id="c-rasc"></canvas>
+    </div>
+    <div id="legenda" class="legenda"></div>
+  </div>
+
+  <div id="vista-biblioteca" hidden>
+    <div class="tabela-wrap"><table id="tab-lib"></table></div>
+  </div>
+
+  <div id="vista-sim" hidden>
+    <div class="trio">
+      <figure><figcaption>Antes</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-antes"></canvas></div></figure>
+      <figure><figcaption>Depois</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-depois"></canvas></div></figure>
+      <figure><figcaption>Redução do problema</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-reducao"></canvas></div></figure>
+    </div>
+    <div class="duas-leg"><div id="leg-sim" class="legenda"></div><div id="leg-red" class="legenda"></div></div>
+  </div>
+</section>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

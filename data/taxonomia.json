@@ -1,0 +1,33 @@
+{
+  "_aviso": "Proposta inicial, editável. Validar categorias e subcategorias com a supervisão e o grupo antes de uso em pesquisa.",
+  "categorias": [
+    {
+      "id": "agua", "nome": "Água", "cor": "#1f78b4",
+      "subcategorias": [
+        { "id": "agua_alagamento", "nome": "Alagamento" },
+        { "id": "agua_impermeabilizacao", "nome": "Impermeabilização e escoamento excessivo" },
+        { "id": "agua_erosao", "nome": "Erosão e assoreamento" },
+        { "id": "agua_qualidade", "nome": "Qualidade da água e poluição difusa" },
+        { "id": "agua_canal", "nome": "Córrego canalizado ou degradado" }
+      ]
+    },
+    {
+      "id": "verde", "nome": "Verde", "cor": "#33a02c",
+      "subcategorias": [
+        { "id": "verde_ilha_calor", "nome": "Baixa cobertura arbórea e ilha de calor" },
+        { "id": "verde_degradacao", "nome": "Vegetação degradada ou invasora" },
+        { "id": "verde_conectividade", "nome": "Baixa conectividade ecológica" },
+        { "id": "verde_solo", "nome": "Solo exposto ou compactado" }
+      ]
+    },
+    {
+      "id": "uso", "nome": "Uso", "cor": "#e6550d",
+      "subcategorias": [
+        { "id": "uso_conflito", "nome": "Conflito entre usos" },
+        { "id": "uso_permanencia", "nome": "Falta de espaços de permanência e lazer" },
+        { "id": "uso_acessibilidade", "nome": "Barreiras à circulação e acessibilidade" },
+        { "id": "uso_subutilizado", "nome": "Áreas subutilizadas ou abandonadas" }
+      ]
+    }
+  ]
+}
