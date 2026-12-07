@@ -1,25 +1,27 @@
 import { rle, unrle } from './util.js';
+import { celulaMetros } from './geo.js';
 
 export const state = {
-  meta: { nome: 'Projeto sem título', escala: 1 }, // escala = metros por pixel da imagem original
-  imgW: 0, imgH: 0,
+  meta: { nome: 'Projeto sem título' },
+  grade: null,          // {x0,y0,cel,w,h,lat0} em Web Mercator (ver geo.js)
   w: 0, h: 0,
-  base: null,          // canvas com o raster na resolução da grade
+  base: 'osm',          // id do mapa base
+  vista: null,          // {centro:[lat,lng], zoom}
   tax: null, lib: null,
-  diag: {},            // subId -> Int8Array (0 = sem problema; -1..-5)
-  dev: null,           // Uint16Array: 0 = nada; i+1 = dispositivo i da biblioteca
+  diag: {},             // subId -> Int8Array (0 = sem problema; -1..-5)
+  dev: null,            // Uint16Array: 0 = nada; i+1 = dispositivo i da biblioteca
+  visiveis: {},         // subId -> false quando oculta no mapa
   pesos: { cat: {}, sub: {} },
 };
 
-export const temMapa = () => state.w > 0;
+export const temMapa = () => state.grade !== null;
 export const n = () => state.w * state.h;
-export const tamanhoCelula = () => state.imgW ? state.meta.escala * (state.imgW / state.w) : state.meta.escala;
+export const tamanhoCelula = () => state.grade ? celulaMetros(state.grade) : 1;
 
-export function novaGrade(w, h, imgW, imgH, baseCanvas) {
-  state.w = w; state.h = h; state.imgW = imgW; state.imgH = imgH;
-  state.base = baseCanvas;
+export function definirGrade(g) {
+  state.grade = g; state.w = g.w; state.h = g.h;
   state.diag = {};
-  state.dev = new Uint16Array(w * h);
+  state.dev = new Uint16Array(g.w * g.h);
 }
 
 export function camada(subId) {
@@ -31,22 +33,19 @@ export function serializar() {
   const diag = {};
   for (const [id, a] of Object.entries(state.diag)) if (a.some(v => v !== 0)) diag[id] = rle(a);
   return JSON.stringify({
-    versao: 1, meta: state.meta, w: state.w, h: state.h, imgW: state.imgW, imgH: state.imgH,
-    base: state.base.toDataURL('image/png'),
-    tax: state.tax, lib: state.lib, pesos: state.pesos,
+    versao: 2, meta: state.meta, grade: state.grade, base: state.base, vista: state.vista,
+    tax: state.tax, lib: state.lib, pesos: state.pesos, visiveis: state.visiveis,
     diag, dev: rle(state.dev),
   });
 }
 
-export async function carregar(texto) {
+export function carregar(texto) {
   const o = JSON.parse(texto);
-  if (o.versao !== 1) throw new Error('Versão de arquivo não suportada');
-  const img = await new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = o.base; });
-  const c = document.createElement('canvas');
-  c.width = o.w; c.height = o.h;
-  c.getContext('2d').drawImage(img, 0, 0);
-  novaGrade(o.w, o.h, o.imgW, o.imgH, c);
-  state.meta = o.meta; state.tax = o.tax; state.lib = o.lib; state.pesos = o.pesos || { cat: {}, sub: {} };
+  if (o.versao !== 2) throw new Error('Arquivo de versão antiga ou inválido (esperado versão 2, com mapa base)');
+  definirGrade(o.grade);
+  state.meta = o.meta; state.base = o.base || 'osm'; state.vista = o.vista || null;
+  state.tax = o.tax; state.lib = o.lib; state.pesos = o.pesos || { cat: {}, sub: {} };
+  state.visiveis = o.visiveis || {};
   for (const [id, pairs] of Object.entries(o.diag)) state.diag[id] = unrle(pairs, Int8Array, n());
   state.dev = unrle(o.dev, Uint16Array, n());
 }

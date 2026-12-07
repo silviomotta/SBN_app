@@ -1,32 +1,90 @@
 {
-  "_aviso": "Proposta inicial, editável. Validar categorias e subcategorias com a supervisão e o grupo antes de uso em pesquisa.",
+  "_aviso": "Proposta inicial, editável. Validar categorias e subcategorias com a supervisão e o grupo antes de uso em pesquisa. Cada subcategoria tem cor própria (campo cor), na família da cor da categoria; o vermelho fica reservado ao mapa síntese.",
   "categorias": [
     {
-      "id": "agua", "nome": "Água", "cor": "#1f78b4",
+      "id": "agua",
+      "nome": "Água",
+      "cor": "#1f78b4",
       "subcategorias": [
-        { "id": "agua_alagamento", "nome": "Alagamento" },
-        { "id": "agua_impermeabilizacao", "nome": "Impermeabilização e escoamento excessivo" },
-        { "id": "agua_erosao", "nome": "Erosão e assoreamento" },
-        { "id": "agua_qualidade", "nome": "Qualidade da água e poluição difusa" },
-        { "id": "agua_canal", "nome": "Córrego canalizado ou degradado" }
+        {
+          "id": "agua_alagamento",
+          "nome": "Alagamento",
+          "cor": "#0b3d91"
+        },
+        {
+          "id": "agua_impermeabilizacao",
+          "nome": "Impermeabilização e escoamento excessivo",
+          "cor": "#3a86d1"
+        },
+        {
+          "id": "agua_erosao",
+          "nome": "Erosão e assoreamento",
+          "cor": "#00a6c8"
+        },
+        {
+          "id": "agua_qualidade",
+          "nome": "Qualidade da água e poluição difusa",
+          "cor": "#4fc3c0"
+        },
+        {
+          "id": "agua_canal",
+          "nome": "Córrego canalizado ou degradado",
+          "cor": "#7a5cc2"
+        }
       ]
     },
     {
-      "id": "verde", "nome": "Verde", "cor": "#33a02c",
+      "id": "verde",
+      "nome": "Verde",
+      "cor": "#33a02c",
       "subcategorias": [
-        { "id": "verde_ilha_calor", "nome": "Baixa cobertura arbórea e ilha de calor" },
-        { "id": "verde_degradacao", "nome": "Vegetação degradada ou invasora" },
-        { "id": "verde_conectividade", "nome": "Baixa conectividade ecológica" },
-        { "id": "verde_solo", "nome": "Solo exposto ou compactado" }
+        {
+          "id": "verde_ilha_calor",
+          "nome": "Baixa cobertura arbórea e ilha de calor",
+          "cor": "#1b5e20"
+        },
+        {
+          "id": "verde_degradacao",
+          "nome": "Vegetação degradada ou invasora",
+          "cor": "#66bb2f"
+        },
+        {
+          "id": "verde_conectividade",
+          "nome": "Baixa conectividade ecológica",
+          "cor": "#00897b"
+        },
+        {
+          "id": "verde_solo",
+          "nome": "Solo exposto ou compactado",
+          "cor": "#a3b81a"
+        }
       ]
     },
     {
-      "id": "uso", "nome": "Uso", "cor": "#e6550d",
+      "id": "uso",
+      "nome": "Uso",
+      "cor": "#e6550d",
       "subcategorias": [
-        { "id": "uso_conflito", "nome": "Conflito entre usos" },
-        { "id": "uso_permanencia", "nome": "Falta de espaços de permanência e lazer" },
-        { "id": "uso_acessibilidade", "nome": "Barreiras à circulação e acessibilidade" },
-        { "id": "uso_subutilizado", "nome": "Áreas subutilizadas ou abandonadas" }
+        {
+          "id": "uso_conflito",
+          "nome": "Conflito entre usos",
+          "cor": "#e66101"
+        },
+        {
+          "id": "uso_permanencia",
+          "nome": "Falta de espaços de permanência e lazer",
+          "cor": "#f5a300"
+        },
+        {
+          "id": "uso_acessibilidade",
+          "nome": "Barreiras à circulação e acessibilidade",
+          "cor": "#8c2d04"
+        },
+        {
+          "id": "uso_subutilizado",
+          "nome": "Áreas subutilizadas ou abandonadas",
+          "cor": "#d4a373"
+        }
       ]
     }
   ]

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnóstico e proposição de SBN (protótipo)</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,9 +18,9 @@
 </header>
 
 <nav id="etapas" aria-label="Etapas">
-  <button data-etapa="1" class="ativa">1 Mapa</button>
+  <button data-etapa="1" class="ativa">1 Área de estudo</button>
   <button data-etapa="2">2 Diagnóstico</button>
-  <button data-etapa="3">3 Análise</button>
+  <button data-etapa="3">3 Síntese</button>
   <button data-etapa="4">4 Biblioteca</button>
   <button data-etapa="5">5 Proposição</button>
   <button data-etapa="6">6 Simulação</button>
@@ -29,19 +30,17 @@
 <aside class="lateral">
 
   <div class="painel" data-etapa="1">
-    <h2>Mapa do local</h2>
-    <p class="ajuda">Carregue uma imagem raster (PNG, JPG ou WebP) do local. A análise roda numa grade de células sobre essa imagem.</p>
-    <label class="campo">Imagem
-      <input id="arq-mapa" type="file" accept="image/png,image/jpeg,image/webp">
+    <h2>Área de estudo</h2>
+    <p class="ajuda">Navegue no mapa (arraste e use a roda do mouse), escolha o mapa base e enquadre o local. Depois fixe a área de estudo com a vista atual.</p>
+    <label class="campo">Buscar local
+      <span class="busca"><input id="busca" type="text" placeholder="endereço, bairro ou cidade"><button id="btn-busca" type="button">Ir</button></span>
     </label>
-    <label class="campo">Resolução da grade (maior lado, em células)
-      <select id="res-grade"><option>256</option><option selected>400</option><option>600</option></select>
+    <label class="campo">Resolução da grade (células no maior lado)
+      <select id="res-grade"><option>200</option><option>300</option><option selected>400</option><option>600</option></select>
     </label>
-    <label class="campo">Escala: metros por pixel da imagem original
-      <input id="escala" type="number" min="0.01" step="0.01" value="1">
-    </label>
-    <button id="btn-exemplo" type="button">Usar mapa de exemplo</button>
+    <button id="btn-definir" type="button" class="primario">Definir área com a vista atual</button>
     <p id="info-mapa" class="info"></p>
+    <p class="ajuda pequeno">A área vira uma grade de células quadradas sobre o mapa. O diagnóstico e as intervenções ficam guardados nessas células; redefinir a área apaga os desenhos.</p>
   </div>
 
   <div class="painel" data-etapa="2" hidden>
@@ -52,19 +51,19 @@
       <input id="nota" type="range" min="1" max="5" step="1" value="3">
       <span class="escala-nota"><span>leve</span><span>grave</span></span>
     </label>
-    <label class="chk"><input type="checkbox" id="chk-todas"> Ver síntese de todas as camadas</label>
     <div class="ferr">
+      <label><input type="radio" name="ferr-diag" value="mover"> Mover mapa</label>
       <label><input type="radio" name="ferr-diag" value="pincel" checked> Pincel</label>
       <label><input type="radio" name="ferr-diag" value="poligono"> Polígono</label>
       <label><input type="checkbox" class="apagar"> Apagar</label>
     </div>
-    <label class="campo">Tamanho do pincel <input class="raio" type="range" min="1" max="40" value="8"></label>
+    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
     <div class="linha">
       <button type="button" class="desfazer">Desfazer</button>
       <button type="button" class="fechar">Fechar polígono</button>
       <button type="button" id="btn-limpar-camada">Limpar camada</button>
     </div>
-    <p class="ajuda pequeno">Polígono: clique para os vértices; duplo clique, Enter ou "Fechar polígono" preenche. Esc cancela.</p>
+    <p class="ajuda pequeno">Segure <kbd>Espaço</kbd> para mover o mapa sem trocar de ferramenta. Polígono: clique nos vértices; duplo clique, Enter ou "Fechar polígono" preenche; Esc cancela. O olho liga ou desliga cada camada no mapa.</p>
     <details>
       <summary>Categorias e subcategorias (JSON)</summary>
       <div class="linha">
@@ -75,17 +74,16 @@
   </div>
 
   <div class="painel" data-etapa="3" hidden>
-    <h2>Análise multicritério</h2>
+    <h2>Síntese multicritério</h2>
     <p class="ajuda">Índice de problemas por pixel: soma ponderada das notas do diagnóstico, de 0 a 1 (1 = pior pixel do mapa atual).</p>
     <label class="campo">Mapa
       <select id="sel-mapa"></select>
     </label>
-    <label class="campo">Opacidade <input id="opac" type="range" min="20" max="100" value="85"></label>
     <h3>Pesos</h3>
     <div id="pesos"></div>
     <h3>Resumo</h3>
     <div id="resumo-analise" class="info"></div>
-    <button type="button" id="btn-png-analise">Exportar PNG</button>
+    <button type="button" id="btn-png-analise">Exportar PNG georreferenciado</button>
   </div>
 
   <div class="painel" data-etapa="4" hidden>
@@ -105,11 +103,12 @@
     <p class="ajuda">Escolha um dispositivo e desenhe onde ele será aplicado. Um dispositivo por pixel; o último desenhado prevalece.</p>
     <div id="lista-disp" class="lista"></div>
     <div class="ferr">
+      <label><input type="radio" name="ferr-prop" value="mover"> Mover mapa</label>
       <label><input type="radio" name="ferr-prop" value="pincel" checked> Pincel</label>
       <label><input type="radio" name="ferr-prop" value="poligono"> Polígono</label>
       <label><input type="checkbox" class="apagar"> Apagar</label>
     </div>
-    <label class="campo">Tamanho do pincel <input class="raio" type="range" min="1" max="40" value="8"></label>
+    <label class="campo">Raio do pincel: <b class="raio-valor">20 m</b> <input class="raio" type="range" min="2" max="200" value="20"></label>
     <div class="linha">
       <button type="button" class="desfazer">Desfazer</button>
       <button type="button" class="fechar">Fechar polígono</button>
@@ -122,43 +121,41 @@
 
   <div class="painel" data-etapa="6" hidden>
     <h2>Simulação</h2>
-    <p class="ajuda">Mesma análise após aplicar os dispositivos: <code>nota nova = mín(0, nota do diagnóstico + contribuição)</code>. As escalas de cor usam o pior pixel do cenário atual como referência.</p>
+    <p class="ajuda">Mesma análise após aplicar os dispositivos: <code>nota nova = mín(0, nota do diagnóstico + contribuição)</code>. Os mapas usam o pior pixel do cenário "antes" como referência de cor.</p>
     <div id="resumo-sim" class="info"></div>
     <div class="linha">
       <button type="button" id="btn-csv">Exportar CSV</button>
-      <button type="button" id="btn-png-sim">Exportar PNGs</button>
+      <button type="button" id="btn-png-sim">Exportar PNG georreferenciado</button>
     </div>
   </div>
 
 </aside>
 
 <section class="vista">
-  <div id="vazio" class="vazio">Carregue um mapa ou use o mapa de exemplo (etapa 1).</div>
+  <div id="vazio" class="vazio" hidden>Defina a área de estudo na etapa 1 para continuar.</div>
 
-  <div id="vista-mapa" hidden>
-    <div id="palco">
-      <canvas id="c-base"></canvas>
-      <canvas id="c-dados"></canvas>
-      <canvas id="c-rasc"></canvas>
+  <div id="vista-mapa">
+    <div class="barra-mapa">
+      <label>Mapa base <select id="sel-base"></select></label>
+      <label>Opacidade <input id="opac" type="range" min="20" max="100" value="85"></label>
+      <button type="button" id="btn-enquadrar">Enquadrar área</button>
+      <span id="seg-sim" class="seg" hidden>
+        <button type="button" data-modo="antes" class="ativa">Antes</button>
+        <button type="button" data-modo="depois">Depois</button>
+        <button type="button" data-modo="reducao">Redução</button>
+      </span>
     </div>
+    <div id="mapa" role="application" aria-label="Mapa"></div>
     <div id="legenda" class="legenda"></div>
   </div>
 
   <div id="vista-biblioteca" hidden>
     <div class="tabela-wrap"><table id="tab-lib"></table></div>
   </div>
-
-  <div id="vista-sim" hidden>
-    <div class="trio">
-      <figure><figcaption>Antes</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-antes"></canvas></div></figure>
-      <figure><figcaption>Depois</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-depois"></canvas></div></figure>
-      <figure><figcaption>Redução do problema</figcaption><div class="palco-s"><canvas class="s-base"></canvas><canvas id="s-reducao"></canvas></div></figure>
-    </div>
-    <div class="duas-leg"><div id="leg-sim" class="legenda"></div><div id="leg-red" class="legenda"></div></div>
-  </div>
 </section>
 </div>
 
+<script src="vendor/leaflet/leaflet.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
