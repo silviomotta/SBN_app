@@ -17,13 +17,6 @@ export function limpar(canvas) {
   canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
 }
 
-export function desenharBase(canvas, base, w, h) {
-  dimensionar(canvas, w, h);
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, w, h);
-  if (base) ctx.drawImage(base, 0, 0);
-}
-
 // valores: Float32Array; ref: valor que corresponde a 1 (topo da escala)
 export function pintarMapa(canvas, valores, ref, w, h, alpha = 0.85, verde = false) {
   dimensionar(canvas, w, h);
@@ -43,21 +36,6 @@ export function pintarMapa(canvas, valores, ref, w, h, alpha = 0.85, verde = fal
 function hex(h) {
   const n = parseInt(h.replace('#', ''), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-export function pintarNotas(canvas, camada, corHex, w, h) {
-  dimensionar(canvas, w, h);
-  const ctx = canvas.getContext('2d');
-  const img = ctx.createImageData(w, h);
-  const [r, g, b] = hex(corHex);
-  for (let i = 0; i < camada.length; i++) {
-    const v = camada[i];
-    if (!v) continue;
-    const o = i * 4;
-    img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b;
-    img.data[o + 3] = Math.round(60 + 140 * Math.min(1, -v / 5));
-  }
-  ctx.putImageData(img, 0, 0);
 }
 
 export function pintarDispositivos(canvas, dev, lib, w, h) {
@@ -85,4 +63,28 @@ export function legenda(el, rotuloMin, rotuloMax, verde = false) {
   const rampa = verde ? RAMP_VERDE : RAMP;
   const stops = rampa.map((c, i) => `rgb(${c.join(',')}) ${(i / (rampa.length - 1)) * 100}%`).join(',');
   el.innerHTML = `<div class="barra" style="background:linear-gradient(90deg,${stops})"></div><div class="rot"><span>${rotuloMin}</span><span>${rotuloMax}</span></div>`;
+}
+
+// Uma camada do diagnóstico: cor da subcategoria, intensidade (alfa) proporcional à gravidade da nota.
+export function pintarCamada(canvas, camada, corHex, w, h) {
+  dimensionar(canvas, w, h);
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  const [r, g, b] = hex(corHex);
+  for (let i = 0; i < camada.length; i++) {
+    const v = camada[i];
+    if (!v) continue;
+    const o = i * 4;
+    img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b;
+    img.data[o + 3] = Math.round(90 + 150 * Math.min(1, -v / 5));
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// Empilha canvases (na ordem dada) no canvas de destino.
+export function empilhar(destino, canvases, w, h) {
+  dimensionar(destino, w, h);
+  const ctx = destino.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  for (const c of canvases) ctx.drawImage(c, 0, 0);
 }
