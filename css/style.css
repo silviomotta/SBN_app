@@ -1,9 +1,9 @@
 :root{
   --bg:#f6f5f1; --painel:#ffffff; --texto:#1d2521; --suave:#5d6a63; --linha:#d9d7cf;
-  --acento:#1f6f54; --acento-t:#ffffff; --aviso:#8a5a00;
+  --acento:#0f766e; --acento-t:#ffffff; --aviso:#8a5a00;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#141816; --painel:#1d2220; --texto:#e8ece9; --suave:#9aa8a0; --linha:#343c38; --acento:#4cb88f; --acento-t:#0d1511; --aviso:#e0b04a; }
+  :root{ --bg:#141816; --painel:#1d2220; --texto:#e8ece9; --suave:#9aa8a0; --linha:#343c38; --acento:#2dd4bf; --acento-t:#0d1511; --aviso:#e0b04a; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--texto);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -79,4 +79,5 @@ kbd{font:inherit;font-size:12px;padding:0 5px;border:1px solid var(--linha);bord
 .lista .olho input{margin:0}
 .lista label.sub{cursor:pointer}
 [hidden]{display:none!important}
-a.marca{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+a.marca{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:300;font-size:20px;letter-spacing:-.02em}
+a.marca small{font-size:11px;letter-spacing:.16em;text-transform:lowercase;font-weight:500;color:var(--acento)}
