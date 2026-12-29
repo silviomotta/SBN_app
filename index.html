@@ -11,8 +11,6 @@
 <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<div class="linhas" aria-hidden="true"><i></i><i></i><i></i></div>
-
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#topo" aria-label="Horizontes — início"><img src="img/horizontes.svg" alt="" width="34" height="34"><span class="logo-t"><b>horizontes</b><small>plataforma</small></span></a>
@@ -27,7 +25,29 @@
   </div>
 </header>
 
-<main id="topo">
+<section class="splash" id="topo" aria-label="Horizontes">
+  <svg class="splash-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="600" cy="400" r="520"/><circle cx="600" cy="400" r="380"/><circle cx="600" cy="400" r="240"/><circle cx="600" cy="400" r="110"/>
+    </g>
+    <g class="ondas" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M-50 560C150 520 260 600 440 560S780 500 1000 548 1180 560 1260 540"/>
+      <path d="M-50 600C150 560 260 640 440 600S780 540 1000 588 1180 600 1260 580"/>
+      <path d="M-50 640C150 600 260 680 440 640S780 580 1000 628 1180 640 1260 620"/>
+      <path d="M-50 680C150 640 260 720 440 680S780 620 1000 668 1180 680 1260 660"/>
+    </g>
+  </svg>
+  <div class="splash-in">
+    <img class="splash-marca" src="img/horizontes-claro.svg" alt="" width="92" height="92">
+    <h1 class="splash-nome">horizontes</h1>
+    <p class="splash-sub">plataforma</p>
+  </div>
+  <a class="splash-dica" href="#inicio" aria-label="Rolar para o conteúdo"><span>role para explorar</span><i></i></a>
+</section>
+
+<div class="cortina" id="inicio">
+<div class="linhas" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
   <section class="hero">
     <svg class="arcos" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1">
@@ -38,7 +58,7 @@
     <div class="wrap hero-in">
       <div class="hero-txt">
         <p class="eyebrow">protótipo de pesquisa · software livre</p>
-        <h1>Diagnosticar, sintetizar e projetar com a natureza.</h1>
+        <h2 class="titulo-hero">Diagnosticar, sintetizar e projetar com a natureza.</h2>
         <p class="sub">Horizontes é uma plataforma para desenhar o diagnóstico da paisagem sobre o mapa, enxergar onde os problemas se acumulam e escolher onde aplicar soluções baseadas na natureza.</p>
         <div class="ctas"><a class="btn-o btn-lg" href="app.html">acessar a plataforma</a><a class="link" href="#etapas">ver como funciona <span aria-hidden="true">→</span></a></div>
       </div>
@@ -179,10 +199,16 @@
     <p>Protótipo de pesquisa em desenvolvimento por Silvio Romero Fonseca Motta. Software livre. Mapas base © OpenStreetMap contributors, Esri e OpenTopoMap, conforme seus termos de uso. Os resultados são ilustrativos e não substituem estudo técnico.</p>
   </div>
 </footer>
+</div>
 <script>
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');o.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.pilares article,.passos li,.lista div,.duo>*,details,.nums-in>div').forEach(el=>{el.classList.add('rev');o.observe(el)});
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('rolou',scrollY>8),{passive:true});
+const nav=document.getElementById('nav'),sp=document.querySelector('.splash'),reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function aoRolar(){const h=innerHeight,y=scrollY,p=Math.min(1,y/h);
+  nav.classList.toggle('visivel',y>h*.55);
+  if(!reduz){sp.style.opacity=String(1-p*1.15);sp.style.transform='translateY('+(-y*.25)+'px) scale('+(1+p*.04)+')'}
+  sp.style.visibility=y>h*1.05?'hidden':'visible'}
+addEventListener('scroll',aoRolar,{passive:true});addEventListener('resize',aoRolar);aoRolar();
 const c=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;c.unobserve(e.target);document.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n;if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=t;return}const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1100);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});
 c.observe(document.querySelector('.nums'));
 </script>
