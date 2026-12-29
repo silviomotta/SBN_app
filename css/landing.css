@@ -14,13 +14,14 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em;margin:0}
 p{margin:0 0 1em}
 
 /* linhas verticais de fundo */
-.linhas{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2))}
+.linhas{position:absolute;inset:0;pointer-events:none;z-index:0;display:flex;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2))}
 .linhas i{width:1px;background:linear-gradient(var(--ln),var(--ln))}
 main,.rodape{position:relative;z-index:1}
+.cortina{position:relative;z-index:1;margin-top:100vh;background:var(--bg)}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .25s,box-shadow .25s}
-.nav.rolou{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--ln)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s,background .25s,box-shadow .25s;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--ln)}
+.nav.visivel{opacity:1;transform:none;pointer-events:auto}
 .nav-in{display:flex;align-items:center;gap:32px;height:76px}
 .nav nav{display:flex;gap:34px;margin-left:auto;font-size:.95rem;letter-spacing:.02em;color:var(--tx)}
 .nav nav a{opacity:.7;transition:opacity .15s}.nav nav a:hover{opacity:1}
@@ -35,11 +36,11 @@ main,.rodape{position:relative;z-index:1}
 .link{font-size:.98rem;letter-spacing:.03em;color:var(--t700);font-weight:400}.link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
-.hero{position:relative;padding:168px 0 110px;overflow:hidden}
+.hero{position:relative;padding:150px 0 110px;overflow:hidden}
 .arcos{position:absolute;inset:0;width:100%;height:100%;color:var(--ln);pointer-events:none}
 .hero-in{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
 .eyebrow{font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--t600);margin-bottom:22px}
-h1{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.06}
+h1,.titulo-hero{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.06}
 .sub{font-size:1.28rem;color:var(--su);margin:28px 0 38px;max-width:30em;line-height:1.55}
 .ctas{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
 .hero-vis{margin:0}
@@ -126,3 +127,20 @@ details p{margin:14px 0 0;color:var(--su);font-size:1rem;max-width:42em}
   .sec,.escuro,.cta{padding:84px 0}.linhas i:nth-child(2){display:none}
 }
 @media (max-width:620px){.pilares,.passos,.lista{grid-template-columns:1fr}.pilares article{margin:0 0 20px}.nums-in>div{padding:28px 16px}}
+
+/* tela inicial */
+.splash{position:fixed;inset:0;z-index:0;display:grid;place-items:center;background:radial-gradient(1200px 700px at 50% 45%,#0f4f4a,#0a2b29 60%,#071d1c);color:#e9f6f3;overflow:hidden;will-change:opacity,transform}
+.splash-bg{position:absolute;inset:0;width:100%;height:100%;color:rgba(94,234,212,.16)}
+.ondas{color:rgba(94,234,212,.22)}
+.ondas path{animation:ondula 9s ease-in-out infinite alternate}
+.ondas path:nth-child(2){animation-delay:-2s}.ondas path:nth-child(3){animation-delay:-4s}.ondas path:nth-child(4){animation-delay:-6s}
+@keyframes ondula{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+.splash-in{position:relative;text-align:center;animation:entra 1.4s cubic-bezier(.2,.7,.2,1) both}
+.splash-marca{display:block;margin:0 auto 26px;width:clamp(64px,9vw,96px);height:auto}
+.splash-nome{font-weight:200;font-size:clamp(3rem,9vw,7rem);letter-spacing:-.04em;line-height:1;color:#fff;margin:0}
+.splash-sub{font-weight:500;font-size:clamp(.7rem,1.1vw,.9rem);letter-spacing:.5em;text-transform:lowercase;color:var(--t300);margin:18px -.5em 0 0}
+.splash-dica{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(233,246,243,.6)}
+.splash-dica i{width:1px;height:44px;background:linear-gradient(rgba(94,234,212,.9),transparent);animation:desce 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ondas path,.splash-dica i,.splash-in{animation:none}}
