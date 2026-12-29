@@ -1,4 +1,4 @@
-# Diagnóstico e proposição de SBN (protótipo)
+# Horizontes — plataforma de diagnóstico e proposição de SBN (protótipo)
 
 Aplicativo web estático (HTML + JavaScript, sem build e sem servidor) que implementa o fluxo:
 
