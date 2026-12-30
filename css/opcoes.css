@@ -33,4 +33,4 @@ canvas.splash-bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-i
 .logo svg{color:#0f766e;overflow:visible}
 .semente{fill:#ff7a7f;transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .logo .semente{fill:#e5484d}
-.logo:hover .semente,.splash-marca:hover .semente{transform:scale(1.35)}
+.logo:hover .semente,.splash-marca:hover .semente{transform:scale(1.12)}

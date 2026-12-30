@@ -14,7 +14,7 @@
 <body class="v-oiko">
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#topo" aria-label="Oiko — início"><svg class="m" data-oiko viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><g class="oiko-g"></g></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
+    <a class="logo" href="#topo" aria-label="Oiko — início"><svg class="m" data-oiko viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
     <nav aria-label="Seções">
       <a href="#sobre">sobre</a>
       <a href="#etapas">etapas</a>
@@ -29,7 +29,7 @@
 <section class="splash" id="topo" aria-label="Oiko">
   <canvas class="splash-bg" id="raizes" aria-hidden="true"></canvas>
   <div class="splash-in">
-    <svg class="splash-marca" data-oiko viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><g class="oiko-g"></g></svg>
+    <svg class="splash-marca" data-oiko viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg>
     <h1 class="splash-nome">oiko</h1>
     <p class="splash-sub">habitat · plataforma</p>
   </div>
@@ -186,7 +186,7 @@
 
 <footer class="rodape">
   <div class="wrap rodape-in">
-    <a class="logo" href="#topo"><svg class="m" data-oiko viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g class="oiko-g"></g></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
+    <a class="logo" href="#topo"><svg class="m" data-oiko viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
     <p>Protótipo de pesquisa em desenvolvimento por Silvio Romero Fonseca Motta. Software livre. Mapas base © OpenStreetMap contributors, Esri e OpenTopoMap, conforme seus termos de uso. Os resultados são ilustrativos e não substituem estudo técnico.</p>
   </div>
 </footer>
@@ -251,47 +251,10 @@ c.observe(document.querySelector('.nums'));
     for (var i = 0; i < n.k.length; i++) layout(n.k[i], x1, y1, A, o, out);
   }
 
-  /* ---------------- logo ---------------- */
-  var LOGO = fromSpec({ r: 0, l: .001, k: [
-    { r: -142, l: 12, b: .16, k: [{ r: 30, l: 7, b: .1 }, { r: -35, l: 5 }] },
-    { r: -72, l: 6.5, b: -.2 },
-    { r: -16, l: 19, b: .12, k: [{ r: -40, l: 9, b: -.1, k: [{ r: 32, l: 4 }] }, { r: 36, l: 11, b: -.14 }] },
-    { r: 44, l: 10, b: -.16, k: [{ r: -30, l: 6 }] },
-    { r: 106, l: 16, b: .18, k: [{ r: 36, l: 9, b: .12, k: [{ r: -32, l: 5 }] }, { r: -46, l: 7 }] },
-    { r: 180, l: 8, b: -.12, k: [{ r: 26, l: 6 }] }
-  ] }, 0);
-  var SEED = { x: 0, y: 0 };
-  var LOGO_ROT = 0;
-
-  function logoFit() { // enquadra o desenho em 64x64
-    var out = []; layout(LOGO, SEED.x, SEED.y, LOGO_ROT, { scale: 1, str: 0 }, out);
-    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    out.forEach(function (s) { [[s.x0, s.y0], [s.x1, s.y1]].forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
-    var sc = 52 / Math.max(x1 - x0, y1 - y0);
-    return { sc: sc, ox: 32 - ((x0 + x1) / 2) * sc, oy: 32 - ((y0 + y1) / 2) * sc };
-  }
-  var FIT = logoFit();
-  var WID = [3.1, 2.6, 2.1, 1.75, 1.45];
-
-  function logoSegs(px, py, str) { // px,py em unidades do viewBox
-    var out = [];
-    layout(LOGO, SEED.x, SEED.y, LOGO_ROT, { scale: 1, px: (px - FIT.ox) / FIT.sc, py: (py - FIT.oy) / FIT.sc, str: str, R: 40, gain: 1.7, base: .4 }, out);
-    return out;
-  }
-  function logoPaths(segs) { // devolve {d: [string por profundidade], leaves: [[x,y,d]], seed:[x,y]}
-    var ds = [], leaves = [];
-    segs.forEach(function (s) {
-      var X0 = s.x0 * FIT.sc + FIT.ox, Y0 = s.y0 * FIT.sc + FIT.oy, X1 = s.x1 * FIT.sc + FIT.ox, Y1 = s.y1 * FIT.sc + FIT.oy, CX = s.cx * FIT.sc + FIT.ox, CY = s.cy * FIT.sc + FIT.oy;
-      ds[s.d] = (ds[s.d] || '') + 'M' + X0.toFixed(2) + ' ' + Y0.toFixed(2) + 'Q' + CX.toFixed(2) + ' ' + CY.toFixed(2) + ' ' + X1.toFixed(2) + ' ' + Y1.toFixed(2);
-      if (s.leaf) leaves.push([X1, Y1, s.d]);
-    });
-    return { d: ds, leaves: leaves, seed: [SEED.x * FIT.sc + FIT.ox, SEED.y * FIT.sc + FIT.oy] };
-  }
-  function logoMarkup(color, semente) { // estático (arquivo .svg)
-    var p = logoPaths(logoSegs(0, 0, 0)), s = '';
-    p.d.forEach(function (d, i) { s += '<path d="' + d + '" stroke-width="' + WID[Math.min(i, WID.length - 1)] + '"/>'; });
-    var c = ''; p.leaves.forEach(function (l) { c += '<circle cx="' + l[0].toFixed(2) + '" cy="' + l[1].toFixed(2) + '" r="' + (2.2 - l[2] * .14).toFixed(2) + '"/>'; });
-    return '<g fill="none" stroke="' + color + '" stroke-linecap="round" stroke-linejoin="round">' + s + '</g><g fill="' + color + '">' + c + '</g><circle cx="' + p.seed[0].toFixed(2) + '" cy="' + p.seed[1].toFixed(2) + '" r="4" fill="' + semente + '"/>';
+  /* ---------------- logo: anel + semente ---------------- */
+  var REST = { x: 37, y: 36 };
+  function logoMarkup(color, semente) {
+    return '<circle cx="32" cy="32" r="24" fill="none" stroke="' + color + '" stroke-width="3.2"/><circle cx="' + REST.x + '" cy="' + REST.y + '" r="7" fill="' + semente + '"/>';
   }
 
   /* ---------------- navegador ---------------- */
@@ -301,30 +264,15 @@ c.observe(document.querySelector('.nums'));
     var ptr = { x: 0, y: 0, tx: 0, ty: 0, str: 0, tstr: 0 };
     var NS = 'http://www.w3.org/2000/svg';
 
-    // logos
-    var logos = [].map.call(document.querySelectorAll('svg[data-oiko]'), function (svg) {
-      var g = svg.querySelector('.oiko-g'); g.innerHTML = '';
-      var gl = document.createElementNS(NS, 'g'); gl.setAttribute('fill', 'none'); gl.setAttribute('stroke', 'currentColor'); gl.setAttribute('stroke-linecap', 'round'); gl.setAttribute('stroke-linejoin', 'round');
-      var gc = document.createElementNS(NS, 'g'); gc.setAttribute('fill', 'currentColor');
-      var seed = document.createElementNS(NS, 'circle'); seed.setAttribute('class', 'semente'); seed.setAttribute('r', '4');
-      g.appendChild(gl); g.appendChild(gc); g.appendChild(seed);
-      var o = { svg: svg, gl: gl, gc: gc, seed: seed, paths: [], circles: [] };
-      return o;
-    });
-    function drawLogo(L, px, py, str) {
-      var p = logoPaths(logoSegs(px, py, str));
-      p.d.forEach(function (d, i) {
-        if (!d) return;
-        var el = L.paths[i]; if (!el) { el = document.createElementNS(NS, 'path'); el.setAttribute('stroke-width', WID[Math.min(i, WID.length - 1)]); L.gl.appendChild(el); L.paths[i] = el; }
-        el.setAttribute('d', d);
-      });
-      p.leaves.forEach(function (l, i) {
-        var c = L.circles[i]; if (!c) { c = document.createElementNS(NS, 'circle'); L.gc.appendChild(c); L.circles[i] = c; }
-        c.setAttribute('cx', l[0].toFixed(2)); c.setAttribute('cy', l[1].toFixed(2)); c.setAttribute('r', (2.2 - l[2] * .14).toFixed(2));
-      });
-      L.seed.setAttribute('cx', p.seed[0].toFixed(2)); L.seed.setAttribute('cy', p.seed[1].toFixed(2));
+    // logos: a semente acompanha o mouse dentro do anel
+    var logos = [].map.call(document.querySelectorAll('svg[data-oiko]'), function (svg) { return { svg: svg, seed: svg.querySelector('.semente') }; });
+    function moveSeed(L, px, py, str) { // px,py em unidades do viewBox
+      var dx = px - 32, dy = py - 32, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var m = Math.min(1, d / 14) * 12; // distância máxima do centro
+      var tx = 32 + dx / d * m, ty = 32 + dy / d * m;
+      L.seed.setAttribute('cx', (REST.x + (tx - REST.x) * str).toFixed(2));
+      L.seed.setAttribute('cy', (REST.y + (ty - REST.y) * str).toFixed(2));
     }
-    logos.forEach(function (L) { drawLogo(L, 0, 0, 0); });
 
     // fundo
     var cv = document.getElementById('raizes'), ctx = cv && cv.getContext('2d');
@@ -374,7 +322,7 @@ c.observe(document.querySelector('.nums'));
       if (cv && visible) drawBg(now);
       if (hover && !reduce) logos.forEach(function (L) {
         var r = L.svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
-        var k = 64 / r.width; drawLogo(L, (ptr.x - r.left) * k, (ptr.y - r.top) * k, ptr.str);
+        var k = 64 / r.width; moveSeed(L, (ptr.x - r.left) * k, (ptr.y - r.top) * k, ptr.str);
       });
       requestAnimationFrame(frame);
     }
