@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Horizontes — plataforma de diagnóstico e proposição de soluções baseadas na natureza</title>
+<title>Oiko — plataforma de diagnóstico e proposição de soluções baseadas na natureza</title>
 <meta name="description" content="Desenhe o diagnóstico sobre o mapa, veja a síntese dos problemas e projete soluções baseadas na natureza onde mais importam. Protótipo de pesquisa em software livre.">
 <meta name="theme-color" content="#fafaf8">
-<link rel="icon" href="img/horizontes.svg" type="image/svg+xml">
+<link rel="icon" href="img/oiko.svg" type="image/svg+xml">
 <link rel="preload" href="vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
+<body class="v-oiko">
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#topo" aria-label="Horizontes — início"><img src="img/horizontes.svg" alt="" width="34" height="34"><span class="logo-t"><b>horizontes</b><small>plataforma</small></span></a>
+    <a class="logo" href="#topo" aria-label="Oiko — início"><svg class="m" data-oiko viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
     <nav aria-label="Seções">
       <a href="#sobre">sobre</a>
       <a href="#etapas">etapas</a>
@@ -25,22 +25,12 @@
   </div>
 </header>
 
-<section class="splash" id="topo" aria-label="Horizontes">
-  <svg class="splash-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1">
-      <circle cx="600" cy="400" r="520"/><circle cx="600" cy="400" r="380"/><circle cx="600" cy="400" r="240"/><circle cx="600" cy="400" r="110"/>
-    </g>
-    <g class="ondas" fill="none" stroke="currentColor" stroke-width="1">
-      <path d="M-50 560C150 520 260 600 440 560S780 500 1000 548 1180 560 1260 540"/>
-      <path d="M-50 600C150 560 260 640 440 600S780 540 1000 588 1180 600 1260 580"/>
-      <path d="M-50 640C150 600 260 680 440 640S780 580 1000 628 1180 640 1260 620"/>
-      <path d="M-50 680C150 640 260 720 440 680S780 620 1000 668 1180 680 1260 660"/>
-    </g>
-  </svg>
+<section class="splash" id="topo" aria-label="Oiko">
+  <canvas class="splash-bg" id="raizes" aria-hidden="true"></canvas>
   <div class="splash-in">
-    <img class="splash-marca" src="img/horizontes-claro.svg" alt="" width="92" height="92">
-    <h1 class="splash-nome">horizontes</h1>
-    <p class="splash-sub">plataforma</p>
+    <svg class="splash-marca" data-oiko viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg>
+    <h1 class="splash-nome">oiko</h1>
+    <p class="splash-sub">habitat · plataforma</p>
   </div>
   <a class="splash-dica" href="#inicio" aria-label="Rolar para o conteúdo"><span>role para explorar</span><i></i></a>
 </section>
@@ -59,7 +49,7 @@
       <div class="hero-txt">
         <p class="eyebrow">protótipo de pesquisa · software livre</p>
         <h2 class="titulo-hero">Diagnosticar, sintetizar e projetar com a natureza.</h2>
-        <p class="sub">Horizontes é uma plataforma para desenhar o diagnóstico da paisagem sobre o mapa, enxergar onde os problemas se acumulam e escolher onde aplicar soluções baseadas na natureza.</p>
+        <p class="sub">Oiko é uma plataforma para desenhar o diagnóstico da paisagem sobre o mapa, enxergar onde os problemas se acumulam e escolher onde aplicar soluções baseadas na natureza.</p>
         <div class="ctas"><a class="btn-o btn-lg" href="app.html">acessar a plataforma</a><a class="link" href="#etapas">ver como funciona <span aria-hidden="true">→</span></a></div>
       </div>
       <figure class="hero-vis">
@@ -109,7 +99,7 @@
 
   <section id="sobre" class="sec">
     <div class="wrap estreito">
-      <h2 class="grande">Horizontes é uma plataforma que transforma o diagnóstico da paisagem em decisão de projeto.</h2>
+      <h2 class="grande">Oiko é uma plataforma que transforma o diagnóstico da paisagem em decisão de projeto.</h2>
       <p class="corpo">Você desenha os problemas de água, verde e uso diretamente sobre o mapa. A análise multicritério combina as camadas e mostra, em escala de vermelhos, onde o problema se acumula. Com a síntese ao fundo, você escolhe onde aplicar cada solução baseada na natureza e compara o cenário antes e depois.</p>
     </div>
     <div class="wrap pilares">
@@ -195,7 +185,7 @@
 
 <footer class="rodape">
   <div class="wrap rodape-in">
-    <a class="logo" href="#topo"><img src="img/horizontes.svg" alt="" width="28" height="28"><span class="logo-t"><b>horizontes</b><small>plataforma</small></span></a>
+    <a class="logo" href="#topo"><svg class="m" data-oiko viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><circle class="anel" cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="semente" cx="37" cy="36" r="7"/></svg><span class="logo-t"><b>oiko</b><small>plataforma</small></span></a>
     <p>Protótipo de pesquisa em desenvolvimento por Silvio Romero Fonseca Motta. Software livre. Mapas base © OpenStreetMap contributors, Esri e OpenTopoMap, conforme seus termos de uso. Os resultados são ilustrativos e não substituem estudo técnico.</p>
   </div>
 </footer>
@@ -212,5 +202,6 @@ addEventListener('scroll',aoRolar,{passive:true});addEventListener('resize',aoRo
 const c=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;c.unobserve(e.target);document.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n;if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=t;return}const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1100);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});
 c.observe(document.querySelector('.nums'));
 </script>
+<script src="js/oiko-raiz.js" defer></script>
 </body>
 </html>
