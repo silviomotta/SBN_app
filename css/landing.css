@@ -144,3 +144,15 @@ details p{margin:14px 0 0;color:var(--su);font-size:1rem;max-width:42em}
 @keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ondas path,.splash-dica i,.splash-in{animation:none}}
+
+/* oiko v3: raízes vivas (canvas) e logo que se inclina ao mouse */
+.v-oiko .splash{background:radial-gradient(1200px 700px at 50% 45%,#0c4742,#082624 60%,#051a19)}
+canvas.splash-bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 34% 40% at 50% 50%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 34% 40% at 50% 50%,transparent 45%,#000 100%)}
+.v-oiko .splash-nome{font-weight:200;letter-spacing:-.05em;transition:letter-spacing .9s cubic-bezier(.2,.7,.2,1)}
+.v-oiko .splash-in:hover .splash-nome{letter-spacing:-.035em}
+.v-oiko .splash-nome::after{content:"";display:inline-block;width:.11em;height:.11em;border-radius:50%;background:#ff7a7f;margin-left:.06em;vertical-align:baseline}
+.v-oiko .splash-marca{overflow:visible;margin-bottom:26px;width:clamp(104px,11vw,148px);height:auto;color:#5eead4}
+.logo svg{color:#0f766e;overflow:visible}
+.semente{fill:#ff7a7f;transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.logo .semente{fill:#e5484d}
+.logo:hover .semente,.splash-marca:hover .semente{transform:scale(1.12)}
